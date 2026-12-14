@@ -1,20 +1,48 @@
 # CheckSocial 资料库
 
-**CheckSocial** 的官方使用指南、名单整理经验和产品公告——面向出海团队的号码批量筛选。
+这里汇总 CheckSocial 网页端的 11 项检测、文件规范和结果说明。可从[官网](https://checksocial.ai)进入后台，或查看[使用指南](https://checksocial.ai/guides/)和[常见问题](https://checksocial.ai/faq/)。
 
-- **官网：** https://checksocial.ai
-- **使用指南：** https://checksocial.ai/guides/
-- **价格：** https://checksocial.ai/pricing/
-- **常见问题：** https://checksocial.ai/faq/
+## 按问题查找资料
 
-## 这里有什么
+- [如何按国家整理号码](https://github.com/checksocial/checksocial-resources/issues/7)
+- [如何区分号码状态、平台开通和活跃度](https://github.com/checksocial/checksocial-resources/discussions/1)
+- [如何估算检测费用](https://github.com/checksocial/checksocial-resources/issues/4)
+- 浏览全部 [Issues](https://github.com/checksocial/checksocial-resources/issues) 和 [Discussions](https://github.com/checksocial/checksocial-resources/discussions)
 
-官网之外发布的 CheckSocial 文章都放在这里：
+## 检测项目录
 
-- **[Issues](../../issues)** —— 简短的操作说明：号码文件怎么准备、检测项怎么选、结果怎么看。
-- **[Discussions](../../discussions)** —— 较长的经验分享和产品公告，发在 *Announcements* 分类。
+| 平台或用途 | 检测项 |
+|---|---|
+| WhatsApp | [开通检测](https://checksocial.ai/whatsapp/number-checker/) · [活跃度检测](https://checksocial.ai/whatsapp/activity-checker/) · [头像画像检测](https://checksocial.ai/whatsapp/profile-checker/) |
+| Telegram | [开通检测](https://checksocial.ai/telegram/number-checker/) · [活跃度检测](https://checksocial.ai/telegram/activity-checker/) · [头像画像检测](https://checksocial.ai/telegram/profile-checker/) |
+| iMessage | [开通检测](https://checksocial.ai/imessage/number-checker/) |
+| RCS | [开通检测](https://checksocial.ai/rcs/number-checker/) |
+| Facebook | [开通检测](https://checksocial.ai/facebook/number-checker/) |
+| 号码状态 | [空号检测](https://checksocial.ai/phone/number-validation/) |
+| 网络信息 | [运营商检测](https://checksocial.ai/phone/carrier-lookup/) |
 
-所有产品事实以官网为准；文章与官网不一致时，以官网为准。
+## 准备文件
+
+支持 TXT、CSV，最大 100 MB，编码可用 UTF-8 或 GBK。每行一个号码，CSV 读取第一列。号码可带或不带国家区号。系统会清理空格、横线和括号，统一格式并去重。
+
+每个任务只选一个国家和一个检测项。上传后可手动修改识别出的国家。其他国家的号码不参与本次检测，混合名单请按国家分开提交。
+
+## 解读结果
+
+完整 CSV 保留全部结果，TXT 只包含符合当前检测条件的号码。
+
+| 要核对的问题 | 查看方法 |
+|---|---|
+| 号码是否在用 | 查看空号检测结果。平台开通状态不能说明号码仍在用。 |
+| 最近一次可见的在线时间 | WhatsApp 活跃度表查看 `last_active_at`，Telegram 活跃度表查看 `last_seen_at`。两张表的 `active_days` 都表示距最近一次在线的天数。 |
+| 头像属性为空 | 表示缺少相应估计信息。不能据此判断账号是否开通。 |
+| 查到了运营商，为什么 TXT 里没有这个号码 | TXT 要求线路类型 `number_type` 有值。仅返回运营商 `carrier` 的记录可在完整 CSV 中查看。 |
+
+## 计费和退款
+
+提交时按有效条数预扣，完成后按有结论的条数结算。明确的未开通结果也属于有结论。少量号码可以提交，低于该项最低计费条数时按最低条数计费。具体单价和最低条数见[价格页](https://checksocial.ai/pricing/)。
+
+多扣部分自动退回。关闭网页不影响任务。任务失败会全额退款，超过 24 小时仍未完成的任务自动失败并全额退款。
 
 ## 合理使用
 
@@ -24,4 +52,6 @@ WhatsApp、Telegram、iMessage、RCS、Facebook 等名称及商标归各自所�
 
 ---
 
-*由 CheckSocial 维护。问题与反馈：https://t.me/checksocial*
+由 CheckSocial 维护。可通过 [Telegram 联系客服](https://t.me/checksocial)。
+
+*最后核对日期 2026-12-14*
